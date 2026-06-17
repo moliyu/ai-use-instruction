@@ -53,14 +53,14 @@ glowSeed: 205
     <div mt-3 text-sm opacity-70>把经验沉淀成可复用能力</div>
   </div>
   <div v-click border="2 solid white/8" bg="white/6" rounded-lg p-5 h-54>
+    <div i-carbon:layers text-orange-300 text-5xl mb-6 />
+    <div font-bold text-xl>Harness</div>
+    <div mt-3 text-sm opacity-70>让长任务跨会话、不断线</div>
+  </div>
+  <div v-click border="2 solid white/8" bg="white/6" rounded-lg p-5 h-54>
     <div i-carbon:terminal text-blue-300 text-5xl mb-6 />
     <div font-bold text-xl>工具链</div>
     <div mt-3 text-sm opacity-70>cc-switch、CLIProxyAPI 与多模型切换</div>
-  </div>
-  <div v-click border="2 solid white/8" bg="white/6" rounded-lg p-5 h-54>
-    <div i-carbon:task-complete text-violet-300 text-5xl mb-6 />
-    <div font-bold text-xl>工作流</div>
-    <div mt-3 text-sm opacity-70>拆解、迭代、验证和反向审查</div>
   </div>
 </div>
 
@@ -292,7 +292,7 @@ glowSeed: 240
 
 ---
 class: py-10
-clicks: 4
+clicks: 6
 glowSeed: 280
 ---
 
@@ -329,7 +329,7 @@ glowSeed: 280
 </div>
 
 <div v-click mt-8 bg="black/35" border="2 solid white/8" rounded-lg p-4 font-mono text-sm>
-  <div text-cyan-300>Skill = 触发条件 + 执行步骤 + 可复用资产 + 质量检查</div>
+  <div text-cyan-300>Skill = 触发条件 + 执行步骤 + 使用边界 + 可复用资产 + 质量检查</div>
   <div mt-2>写 Skill 时，优先写“怎么判断”和“怎么做”，少写抽象口号。</div>
 </div>
 
@@ -573,10 +573,154 @@ glowSeed: 512
 
 ---
 class: py-10
+glowSeed: 450
+---
+
+# 第三章：Harness 设计
+
+<span>把任务进度从 AI 的“记忆”搬到文件里，跨会话、跨人、不断线</span>
+
+<div mt-8 grid grid-cols-3 gap-4>
+  <div v-click border="2 solid cyan-800" bg="cyan-900/25" rounded-lg p-5 h-72>
+    <div i-carbon:document text-cyan-300 text-5xl mb-5 />
+    <div font-bold text-xl>状态外置</div>
+    <div mt-3 text-sm opacity-75>把目标、步骤、进度和中间结果写进 plan 文件，而不是只放在上下文窗口里</div>
+  </div>
+  <div v-click border="2 solid green-800" bg="green-900/25" rounded-lg p-5 h-72>
+    <div i-carbon:play-outline text-green-300 text-5xl mb-5 />
+    <div font-bold text-xl>过程可续</div>
+    <div mt-3 text-sm opacity-75>每跑一步就回填一步；/clear 或重开会话后，读 plan 就能继续执行</div>
+  </div>
+  <div v-click border="2 solid yellow-800" bg="yellow-900/25" rounded-lg p-5 h-72>
+    <div i-carbon:share-knowledge text-yellow-300 text-5xl mb-5 />
+    <div font-bold text-xl>协作可交接</div>
+    <div mt-3 text-sm opacity-75>把 HANDOFF 写成可直接粘贴的 prompt，下一位同事或下一个会话可以无缝接手</div>
+  </div>
+</div>
+
+<div v-click mt-8 bg="white/6" border="2 solid white/8" rounded-lg p-5>
+  <div flex items-center gap-3>
+    <div i-carbon:idea text-blue-300 text-3xl />
+    <div text-xl font-bold>Harness 的价值不是“让 AI 记住更多”，而是让任务状态不再依赖 AI 记忆。</div>
+  </div>
+</div>
+
+---
+class: py-10
+clicks: 4
+glowSeed: 480
+---
+
+# Harness 的四要素
+
+<span>四个动作，三个文件，一套约定</span>
+
+<div mt-8 grid grid-cols-4 gap-3>
+  <div v-click border="2 solid cyan-800" bg="cyan-900/25" rounded-lg p-4 h-62>
+    <div i-carbon:document-add text-cyan-300 text-4xl mb-5 />
+    <div font-bold text-xl>init</div>
+    <div mt-3 text-sm opacity-75>拆步骤、画 scenario 表、写 Goal 和验收标准</div>
+    <div mt-2 text-xs text-cyan-300 font-mono>→ plans/任务名.md</div>
+  </div>
+  <div v-click border="2 solid green-800" bg="green-900/25" rounded-lg p-4 h-62>
+    <div i-carbon:play-outline text-green-300 text-4xl mb-5 />
+    <div font-bold text-xl>exec</div>
+    <div mt-3 text-sm opacity-75>按 plan 逐步跑，跑完一步立刻回填数字 + 打勾</div>
+    <div mt-2 text-xs text-green-300 font-mono>→ 修改 plan 文件</div>
+  </div>
+  <div v-click border="2 solid yellow-800" bg="yellow-900/25" rounded-lg p-4 h-62>
+    <div i-carbon:save text-yellow-300 text-4xl mb-5 />
+    <div font-bold text-xl>checkpoint</div>
+    <div mt-3 text-sm opacity-75>跑一段后写交接快照——进度 + 关键中间结果</div>
+    <div mt-2 text-xs text-yellow-300 font-mono>→ HANDOFF.md</div>
+  </div>
+  <div v-click border="2 solid violet-800" bg="violet-900/25" rounded-lg p-4 h-62>
+    <div i-carbon:copy text-violet-300 text-4xl mb-5 />
+    <div font-bold text-xl>handoff</div>
+    <div mt-3 text-sm opacity-75>写一段可整段粘贴的 prompt——下一会话零思考续上</div>
+    <div mt-2 text-xs text-violet-300 font-mono>→ HANDOFF.md 顶部</div>
+  </div>
+</div>
+
+<div v-click mt-8 bg="black/35" border="2 solid white/8" rounded-lg p-4 font-mono text-sm>
+  <div text-cyan-300>三件套：plan（过程记录）+ HANDOFF（交接快照）+ report（最终结论）</div>
+  <div mt-2>Harness 不是工具，是约定——把"写计划 / 跑一步回填 / 写交接"这套纪律显式化。</div>
+</div>
+
+---
+class: py-10
+clicks: 3
+glowSeed: 520
+---
+
+# Harness 的三条设计原则
+
+<span>好的 harness 不是写得详细，而是设计得对</span>
+
+<div mt-8 grid grid-cols-3 gap-4>
+  <div v-click border="2 solid cyan-800" bg="cyan-900/25" rounded-lg p-5 h-72>
+    <div i-carbon:document text-cyan-300 text-5xl mb-5 />
+    <div font-bold text-xl>文件即状态</div>
+    <div mt-3 text-sm opacity-75>Markdown 是人类和 AI 的共同语言——可读、可 Edit、git diff 友好、零工具依赖</div>
+  </div>
+  <div v-click border="2 solid green-800" bg="green-900/25" rounded-lg p-5 h-72>
+    <div i-carbon:cube text-green-300 text-5xl mb-5 />
+    <div font-bold text-xl>步骤自包含</div>
+    <div mt-3 text-sm opacity-75>每个 step 含"命令 + 验收标准 + 回填位置"，任意 AI 会话无需额外解释就能执行</div>
+  </div>
+  <div v-click border="2 solid yellow-800" bg="yellow-900/25" rounded-lg p-5 h-72>
+    <div i-carbon:checkmark-outline text-yellow-300 text-5xl mb-5 />
+    <div font-bold text-xl>原子回填</div>
+    <div mt-3 text-sm opacity-75>"跑一步 → 回填一步"不可拆分——这是 harness 唯一不允许妥协的纪律</div>
+  </div>
+</div>
+
+<div v-click mt-8 bg="white/6" border="2 solid white/8" rounded-lg p-5>
+  <div flex items-center gap-3>
+    <div i-carbon:idea text-blue-300 text-3xl />
+    <div text-xl font-bold>Harness 是底盘，不是轿车。OpenSpec 是特化，Superpowers 是社区打包——你自己也能设计。</div>
+  </div>
+</div>
+
+---
+class: py-10
+clicks: 3
+glowSeed: 545
+---
+
+# 三大反模式
+
+<span>90% 的 harness 失败，都栽在这三个坑里</span>
+
+<div mt-8 grid grid-cols-3 gap-4>
+  <div v-click border="2 solid red-800" bg="red-900/20" rounded-lg p-5 h-72>
+    <div i-carbon:close-outline text-red-300 text-5xl mb-5 />
+    <div font-bold text-xl>Plan 写完不维护</div>
+    <div mt-3 text-sm opacity-75>跑完不回填 → plan 成化石 → 下个会话读到假进度，重复劳动</div>
+  </div>
+  <div v-click border="2 solid red-800" bg="red-900/20" rounded-lg p-5 h-72>
+    <div i-carbon:zoom-out text-red-300 text-5xl mb-5 />
+    <div font-bold text-xl>Step 太抽象</div>
+    <div mt-3 text-sm opacity-75>"把回测跑起来" → AI 还要回头问怎么跑。命令必须可粘贴。</div>
+  </div>
+  <div v-click border="2 solid red-800" bg="red-900/20" rounded-lg p-5 h-72>
+    <div i-carbon:arrow-right text-red-300 text-5xl mb-5 />
+    <div font-bold text-xl>HANDOFF 不具体</div>
+    <div mt-3 text-sm opacity-75>"Phase 1 完成" → 下一会话还要分析。必须有一段可直接粘贴的 prompt。</div>
+  </div>
+</div>
+
+<div v-click mt-8 bg="black/35" border="2 solid white/8" rounded-lg p-5 font-mono text-sm>
+  <div text-cyan-300>记忆口诀</div>
+  <div mt-2>state 不在脑子里，state 在 plan 里 &nbsp;|&nbsp; 跑一步，回一笔 &nbsp;|&nbsp; HANDOFF 写得越具体，下一个会话越省心</div>
+</div>
+
+---
+class: py-10
 glowSeed: 620
 ---
 
-# 第三章：工具链使用技巧
+# 第四章：工具链使用技巧
 
 <span>把模型、账号、代理和 CLI 工具管理起来，减少“今天又配环境”的成本</span>
 
@@ -616,9 +760,4 @@ glowSeed: 990
 
 <div mt-8 text-2xl opacity-80>
   让 AI 成为稳定的协作者，而不是偶尔灵光的工具。
-</div>
-
-<div mt-12 flex items-center justify-center gap-4 text-sm opacity-70>
-  <div i-logos:slidev text-2xl />
-  <span>Built with Slidev</span>
 </div>
